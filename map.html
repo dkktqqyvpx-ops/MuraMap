@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Serif:wght@500;700&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="css/vendor/maplibre-gl.css" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/map.css">
 </head>
@@ -32,9 +32,10 @@
     <span class="brand__name">MuraMap</span>
   </a>
 
-  <div class="langmini" role="group" aria-label="Тіл / Язык">
+  <div class="langmini" role="group" aria-label="Тіл / Язык / Language">
     <button class="langmini__btn is-active" type="button" data-lang="kk" aria-pressed="true">ҚАЗ</button>
     <button class="langmini__btn" type="button" data-lang="ru" aria-pressed="false">РУС</button>
+    <button class="langmini__btn" type="button" data-lang="en" aria-pressed="false">ENG</button>
   </div>
 </header>
 
@@ -88,7 +89,8 @@
   </a>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/vendor/maplibre-gl.js"></script>
+<script src="js/map-style.js"></script>
 <script src="js/map.js"></script>
 <script src="js/pwa.js"></script>
 </body>

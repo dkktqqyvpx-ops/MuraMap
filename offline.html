@@ -28,12 +28,28 @@
   <svg class="offline__icon" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
     <path d="M3 3l18 18"/><path d="M5 12.5a10 10 0 0 1 4-2.4M2 8.8A15 15 0 0 1 8 5.4M16 5.9a15 15 0 0 1 6 2.9M15.5 10.4a10 10 0 0 1 3.5 2.1M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/>
   </svg>
-  <h1 class="offline__title">Интернет жоқ</h1>
-  <p class="offline__text">Бұл бет әлі сақталмаған. Карта мен сақталған нысандарды офлайн режимде де ашуға болады.</p>
+  <h1 class="offline__title" id="oTitle">Интернет жоқ</h1>
+  <p class="offline__text" id="oText">Бұл бет әлі сақталмаған. Карта мен сақталған нысандарды офлайн режимде де ашуға болады.</p>
   <div class="offline__links">
-    <a class="btn btn--map" href="map.html">Картаны ашу</a>
-    <a class="btn btn--ghost" href="index.html">Басты бет</a>
+    <a class="btn btn--map" id="oMap" href="map.html">Картаны ашу</a>
+    <a class="btn btn--ghost" id="oHome" href="index.html">Басты бет</a>
   </div>
 </main>
+<script>
+(function () {
+  const TEXT = {
+    ru: ['Нет интернета', 'Эта страница ещё не сохранена. Карту и сохранённые объекты можно открыть и без интернета.', 'Открыть карту', 'На главную'],
+    en: ['No internet', 'This page has not been saved yet. You can still open the map and saved sites offline.', 'Open the map', 'Home']
+  };
+  let lang = new URLSearchParams(location.search).get('lang');
+  try { lang = lang || localStorage.getItem('mura-lang'); } catch (e) {}
+  const words = TEXT[lang];
+  if (!words) return;
+  document.documentElement.lang = lang;
+  ['oTitle', 'oText', 'oMap', 'oHome'].forEach(function (id, i) {
+    document.getElementById(id).textContent = words[i];
+  });
+})();
+</script>
 </body>
 </html>

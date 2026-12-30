@@ -1,4 +1,4 @@
-const VERSION = 'mura-v2';
+const VERSION = 'mura-v4';
 const SHELL = VERSION + '-shell';
 const DATA = VERSION + '-data';
 const TILES = VERSION + '-tiles';
@@ -6,82 +6,83 @@ const VENDOR = VERSION + '-vendor';
 
 const TILE_LIMIT = 400;
 
-const SHELL_FILES = [
-  './',
+const CORE_FILES = [
   'index.html',
   'map.html',
   'scan.html',
-  'guide.html',
-  'routes.html',
   'offline.html',
-  'manifest.webmanifest',
   'css/style.css',
   'css/map.css',
   'css/scan.css',
-  'css/guide.css',
-  'css/routes.css',
+  'css/vendor/maplibre-gl.css',
   'js/config.js',
   'js/main.js',
   'js/map.js',
+  'js/map-style.js',
   'js/scan.js',
-  'js/guide.js',
-  'js/routes.js',
   'js/mura-qr.js',
   'js/pwa.js',
+  'js/vendor/html5-qrcode.min.js',
+  'js/vendor/maplibre-gl.js',
+  'assets/glyphs/MuraSans/0-255.pbf',
+  'assets/glyphs/MuraSans/1024-1279.pbf',
+  'assets/glyphs/MuraSans/8192-8447.pbf'
+];
+
+const EXTRA_FILES = [
+  './',
+  'guide.html',
+  'routes.html',
+  'manifest.webmanifest',
+  'css/guide.css',
+  'css/routes.css',
+  'js/guide.js',
+  'js/routes.js',
   'assets/favicon.svg',
-  'assets/logo.svg',
   'assets/hero.jpg',
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/icon-maskable-512.png',
-  'assets/apple-touch-icon.png',
-  'assets/objects/mura-001.jpg',
-  'assets/objects/mura-002.jpg',
-  'assets/objects/mura-003.jpg',
-  'assets/objects/mura-004.jpg',
-  'assets/objects/mura-005.jpg',
-  'assets/objects/mura-006.jpg',
-  'assets/objects/mura-007.jpg',
-  'assets/objects/mura-008.jpg'
+  'assets/apple-touch-icon.png'
 ];
 
-const VENDOR_FILES = [
-  'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js',
-  'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css',
-  'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js',
-  'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Serif:wght@500;700&display=swap&subset=cyrillic,cyrillic-ext,latin'
-];
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Serif:wght@500;700&display=swap&subset=cyrillic,cyrillic-ext,latin';
+
+const NETWORK_TIMEOUT = 4000;
 
 const DATA_FILES = [
   'data/objects.json',
   'data/objects.geojson',
-  'data/routes.json'
+  'data/routes.json',
+  'data/basemap.geojson'
 ];
+
+function fresh(url) {
+  return new Request(url, { cache: 'reload' });
+}
+
+async function addPhotos(shell, data) {
+  const response = await data.match('data/objects.json');
+  const list = (await response.json()).objects || [];
+  await Promise.all(list.map(function (item) {
+    return item.photo ? shell.add(fresh(item.photo)).catch(function () {}) : null;
+  }));
+}
 
 self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
     const shell = await caches.open(SHELL);
-    await Promise.all(SHELL_FILES.map(function (url) {
-      return shell.add(new Request(url, { cache: 'reload' })).catch(function () {});
-    }));
-
     const data = await caches.open(DATA);
-    await Promise.all(DATA_FILES.map(function (url) {
-      return data.add(new Request(url, { cache: 'reload' })).catch(function () {});
-    }));
-
     const vendor = await caches.open(VENDOR);
-    await Promise.all(VENDOR_FILES.map(async function (url) {
-      try {
-        const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
-        if (response && response.ok) await vendor.put(url, response.clone());
-      } catch (err) {
-        try {
-          const fallback = await fetch(new Request(url, { mode: 'no-cors' }));
-          if (fallback) await vendor.put(url, fallback.clone());
-        } catch (err2) {}
-      }
+
+    await shell.addAll(CORE_FILES.map(fresh));
+    await data.addAll(DATA_FILES.map(fresh));
+
+    await Promise.all(EXTRA_FILES.map(function (url) {
+      return shell.add(fresh(url)).catch(function () {});
     }));
+    await addPhotos(shell, data).catch(function () {});
+    await vendor.add(FONT_CSS).catch(function () {});
 
     self.skipWaiting();
   })());
@@ -114,10 +115,23 @@ function emptyResponse() {
   return new Response('', { status: 504, statusText: 'Offline' });
 }
 
+function fetchWithTimeout(request) {
+  return new Promise(function (resolve, reject) {
+    const timer = setTimeout(function () { reject(new Error('timeout')); }, NETWORK_TIMEOUT);
+    fetch(request).then(function (response) {
+      clearTimeout(timer);
+      resolve(response);
+    }, function (err) {
+      clearTimeout(timer);
+      reject(err);
+    });
+  });
+}
+
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const response = await fetch(request);
+    const response = await fetchWithTimeout(request);
     if (response && response.ok) cache.put(request, response.clone());
     return response;
   } catch (err) {
@@ -160,7 +174,7 @@ async function staleWhileRevalidate(request, cacheName) {
 
 async function handleNavigation(request) {
   try {
-    const response = await fetch(request);
+    const response = await fetchWithTimeout(request);
     const cache = await caches.open(SHELL);
     if (response && response.ok) cache.put(request, response.clone());
     return response;
@@ -205,8 +219,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  if (url.hostname.indexOf('cdn.jsdelivr.net') !== -1 ||
-      url.hostname.indexOf('fonts.googleapis.com') !== -1 ||
+  if (url.hostname.indexOf('fonts.googleapis.com') !== -1 ||
       url.hostname.indexOf('fonts.gstatic.com') !== -1) {
     event.respondWith(cacheFirst(request, VENDOR));
   }
