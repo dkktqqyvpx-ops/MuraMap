@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "ROUTE-001",
+      "slug": "kieli-mangystau",
+      "cover": "assets/objects/mura-002.jpg",
+      "name": {
+        "kk": "Киелі Маңғыстау",
+        "ru": "Священный Мангистау",
+        "en": "Sacred Mangystau"
+      },
+      "summary": {
+        "kk": "Ақтаудан басталып, түбектің бес киелі орнын аралап, қайта Ақтауға оралатын үш күндік шеңбер жол.",
+        "ru": "Трёхдневное кольцо из Актау через пять сакральных мест полуострова и обратно в Актау.",
+        "en": "A three-day loop from Aktau through five sacred sites of the peninsula and back to Aktau."
+      },
+      "intro": {
+        "kk": [
+          "Маңғыстау — қазақ жерінің киелі орындары ең көп шоғырланған өлкесі. Мұндағы мешіттер мен қорымдар бір-бірінен ондаған шақырым қашықтықта, ақ бор тастың арасында жатыр, сондықтан оларды бір күнде аралау мүмкін емес.",
+          "Бұл бағыт Ақтаудан басталып, Шопан ата мен Бекет атадан өтіп, Масат ата, Қараман ата және Шақпақ атаға соғады да, қайтадан Ақтауға оралады. Үш күнге, екі түнеуге есептелген."
+        ],
+        "ru": [
+          "Мангистау — край, где сакральные места стоят особенно плотно. Мечети и некрополи разбросаны по белой меловой степи на десятки километров друг от друга, поэтому объехать их за один день невозможно.",
+          "Маршрут начинается в Актау, проходит через Шопан ата и Бекет ата, затем сворачивает к Масат ата, Караман ата и Шакпак ата и возвращается в Актау. Он рассчитан на три дня и две ночёвки."
+        ],
+        "en": [
+          "Mangystau is a land where sacred sites stand especially close together. Its mosques and necropolises are scattered across the white chalk steppe, tens of kilometres apart, so you cannot see them all in one day.",
+          "The route starts in Aktau, passes Shopan Ata and Beket Ata, then turns to Masat Ata, Karaman Ata and Shakpak Ata before returning to Aktau. It is planned for three days and two nights."
+        ]
+      },
+      "facts": {
+        "kk": [
+          "Ұзақтығы: 3 күн, 2 түнеу",
+          "Жолы: шамамен 870 шақырым (шеңбер)",
+          "Түнеу: Жаңаөзен, Шетпе",
+          "Маусым: көктем мен күз қолайлы, жазда ыстық"
+        ],
+        "ru": [
+          "Длительность: 3 дня, 2 ночёвки",
+          "Протяжённость: около 870 км по кольцу",
+          "Ночёвки: Жанаозен, Шетпе",
+          "Сезон: удобнее весной и осенью, летом жарко"
+        ],
+        "en": [
+          "Duration: 3 days, 2 nights",
+          "Distance: a loop of about 870 km",
+          "Overnight stops: Zhanaozen, Shetpe",
+          "Season: spring and autumn are best; summer is hot"
+        ]
+      },
+      "days": [
+        {
+          "title": {
+            "kk": "1-күн. Ақтау — Шопан ата — Бекет ата",
+            "ru": "День 1. Актау — Шопан ата — Бекет ата",
+            "en": "Day 1. Aktau — Shopan Ata — Beket Ata"
+          },
+          "stops": [
+            {
+              "kind": "city",
+              "name": {
+                "kk": "Ақтау",
+                "ru": "Актау",
+                "en": "Aktau"
+              },
+              "lat": 43.6525,
+              "lng": 51.1575,
+              "text": {
+                "kk": "Жол осы қаладан басталады: көлікке жанармай құйып, су мен азық алыңыз. Келесі нүктеге дейін елді мекен сирек.",
+                "ru": "Старт маршрута: здесь стоит заправиться, взять воду и еду. Дальше населённые пункты встречаются редко.",
+                "en": "The route starts here: fill up the tank and buy water and food. Settlements are few and far between from here on."
+              }
+            },
+            {
+              "kind": "object",
+              "id": "MURA-003",
+              "leg": {
+                "kk": "Ақтаудан ~230 км",
+                "ru": "от Актау ~230 км",
+                "en": "from Aktau ~230 km"
+              },
+              "text": {
+                "kk": "Түбектегі ең ежелгі әрі ең үлкен қорымдардың бірі. Ақ тасты беткейде мыңдаған құлпытас пен қойтас, ал ортасында жартасқа ойылған жер асты мешіті тұр. Дәстүр бойынша Бекет атаға баратындар алдымен осында тоқтайды.",
+                "ru": "Один из самых древних и крупных некрополей полуострова: тысячи надгробий на меловом склоне и вырубленная в скале подземная мечеть. По традиции те, кто едет к Бекет ата, сначала останавливаются здесь.",
+                "en": "One of the oldest and largest necropolises on the peninsula: thousands of gravestones on a chalk slope and an underground mosque cut into the rock. By tradition, those travelling to Beket Ata stop here first."
+              }
+            },
+            {
+              "kind": "object",
+              "id": "MURA-002",
+              "leg": {
+                "kk": "Шопан атадан ~70 км",
+                "ru": "от Шопан ата ~70 км",
+                "en": "from Shopan Ata ~70 km"
+              },
+              "text": {
+                "kk": "Оғланды шатқалындағы жер асты мешіті — бағыттың басты нүктесі. Көлікті жоғарыдағы алаңда қалдырып, шатқалға тас басқышпен түсесіз. Зиярат етушілер көп, сондықтан ерте келген жөн.",
+                "ru": "Подземная мечеть в урочище Огланды — главная точка маршрута. Машину оставляют на площадке наверху, вниз спускаются по каменной лестнице. Паломников бывает много, поэтому лучше приезжать пораньше.",
+                "en": "The underground mosque at Oglandy is the highlight of the route. Cars are left at the top, and visitors walk down a stone staircase. It can be crowded with pilgrims, so it is better to arrive early."
+              }
+            },
+            {
+              "kind": "stay",
+              "name": {
+                "kk": "Түнеу: Жаңаөзен",
+                "ru": "Ночёвка: Жанаозен",
+                "en": "Overnight: Zhanaozen"
+              },
+              "lat": 43.3411,
+              "lng": 52.8547,
+              "text": {
+                "kk": "Бекет атадан ең жақын қала. Қонақ үйлері мен асханалары бар, жанармай құюға да ыңғайлы. Бекет ата маңындағы қонақжайда түнеу де мүмкін, бірақ орынды алдын ала білген дұрыс.",
+                "ru": "Ближайший к Бекет ата город: есть гостиницы, кафе и заправки. Можно остаться и в гостевом доме у самого Бекет ата, но о месте лучше узнать заранее.",
+                "en": "The nearest town to Beket Ata, with hotels, cafés and petrol stations. You can also stay at the guest house at Beket Ata itself, but check in advance that there is room."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "kk": "2-күн. Масат ата — Қараман ата",
+            "ru": "День 2. Масат ата — Караман ата",
+            "en": "Day 2. Masat Ata — Karaman Ata"
+          },
+          "stops": [
+            {
+              "kind": "object",
+              "id": "MURA-007",
+              "leg": {
+                "kk": "Жаңаөзеннен ~50 км",
+                "ru": "от Жанаозена ~50 км",
+                "en": "from Zhanaozen ~50 km"
+              },
+              "text": {
+                "kk": "Үштаған маңындағы қорымда бес жүзден астам ескерткіш бар. Ең көрнектісі — жартасқа ойылған жер асты мешіті: іші киіз үйді еске салады, төбесі шаңырақ тәрізді, дәліз Меккеге қаратылған.",
+                "ru": "В некрополе у Уштагана более пятисот памятников. Самое интересное — подземная мечеть в скале: внутреннее пространство напоминает юрту, потолок повторяет форму шанырака, коридор ориентирован на Мекку.",
+                "en": "The necropolis near Ushtagan has more than five hundred monuments. The most interesting is the underground mosque in the rock: its interior resembles a yurt, the ceiling follows the shape of a shanyrak, and the corridor faces Mecca."
+              }
+            },
+            {
+              "kind": "object",
+              "id": "MURA-006",
+              "leg": {
+                "kk": "Масат атадан ~110 км",
+                "ru": "от Масат ата ~110 км",
+                "en": "from Masat Ata ~110 km"
+              },
+              "text": {
+                "kk": "Шетпеге таяу жердегі кешеннің тарихы XIII ғасырдан басталады. Қараман ата басы бұрын дау шешілетін орын саналған: рулар осында келіп ант ішкен. Қорымның бір бөлігінде VIII–IX ғасырлардағы ескерткіштер сақталған.",
+                "ru": "История комплекса под Шетпе начинается с XIII века. Могила Караман-ата считалась местом, где разрешались споры: роды приезжали сюда давать клятву. В части некрополя сохранились памятники VIII–IX веков.",
+                "en": "The history of this complex near Shetpe goes back to the 13th century. The grave of Karaman Ata was a place where disputes were settled: clans came here to swear oaths. Part of the necropolis has monuments from the 8th–9th centuries."
+              }
+            },
+            {
+              "kind": "stay",
+              "name": {
+                "kk": "Түнеу: Шетпе",
+                "ru": "Ночёвка: Шетпе",
+                "en": "Overnight: Shetpe"
+              },
+              "lat": 44.1653,
+              "lng": 52.1153,
+              "text": {
+                "kk": "Шетпе — түбектің солтүстігіндегі ірі кент. Мұнда қонатын орын мен дүкен табылады, ертеңгі күні Шақпақ атаға шығу ыңғайлы.",
+                "ru": "Шетпе — крупный посёлок на севере полуострова. Здесь есть где остановиться и закупиться, а наутро удобно выезжать к Шакпак ата.",
+                "en": "Shetpe is a large settlement in the north of the peninsula. You can stay the night and stock up here, and it is a convenient starting point for Shakpak Ata in the morning."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "kk": "3-күн. Шақпақ ата — Ақтау",
+            "ru": "День 3. Шакпак ата — Актау",
+            "en": "Day 3. Shakpak Ata — Aktau"
+          },
+          "stops": [
+            {
+              "kind": "object",
+              "id": "MURA-005",
+              "leg": {
+                "kk": "Шетпеден ~110 км",
+                "ru": "от Шетпе ~110 км",
+                "en": "from Shetpe ~110 km"
+              },
+              "text": {
+                "kk": "Теңізге қарай құлаған беткейдегі әктас жартасқа ойылған мешіт. Қабырғаларында ою-өрнек пен жазулар сақталған, қасында ежелгі қорым жатыр. Бағыттың ең әсерлі көрінісі осында.",
+                "ru": "Мечеть, вырубленная в известняковой скале на склоне, обращённом к морю. На стенах сохранились орнаменты и надписи, рядом лежит древний некрополь. Самый эффектный вид маршрута — отсюда.",
+                "en": "A mosque carved into a limestone cliff on a slope facing the sea. Ornaments and inscriptions survive on its walls, and an ancient necropolis lies beside it. This is the most striking view of the route."
+              }
+            },
+            {
+              "kind": "city",
+              "name": {
+                "kk": "Ақтауға оралу",
+                "ru": "Возвращение в Актау",
+                "en": "Back to Aktau"
+              },
+              "lat": 43.6525,
+              "lng": 51.1575,
+              "leg": {
+                "kk": "Шақпақ атадан ~110 км",
+                "ru": "от Шакпак ата ~110 км",
+                "en": "from Shakpak Ata ~110 km"
+              },
+              "text": {
+                "kk": "Шеңбер осы жерде тұйықталады. Күн ұзақ болса, жолда Қапамсай немесе Жығылған жақтағы табиғи көріністерге соғуға болады.",
+                "ru": "Здесь кольцо замыкается. Если остаётся время, по пути можно заехать к природным видам в районе Капамсая или Жыгылгана.",
+                "en": "The loop ends here. If you have time, you can stop on the way at the natural viewpoints near Kapamsai or Zhygylgan."
+              }
+            }
+          ]
+        }
+      ],
+      "tips": {
+        "kk": [
+          "Киім: жеңіл, бірақ денені жабатын киім. Мешітке кірерде әйелдер орамал тағады.",
+          "Су: адам басына күніне кемінде 3 литр. Жолда дүкен жоқ.",
+          "Көлік: жол бір бөлігінде топырақ, жаңбырдан кейін жүру қиын. Жүргізушіден жолдың жағдайын сұраңыз.",
+          "Байланыс: кей жерде ұялы байланыс жоқ, бағытты алдын ала телефонға сақтаңыз.",
+          "Әдеп: зиярат орындарында дауыс көтермеңіз, суретке түсер алдында рұқсат сұраңыз, қабірлерге отырмаңыз."
+        ],
+        "ru": [
+          "Одежда: лёгкая, но закрытая. Женщинам перед входом в мечеть нужен платок.",
+          "Вода: не меньше трёх литров на человека в день. По пути магазинов нет.",
+          "Машина: часть дороги грунтовая, после дождя проезд сложнее. Уточняйте состояние дороги у водителя.",
+          "Связь: местами её нет совсем, сохраните маршрут в телефоне заранее.",
+          "Этикет: не шумите, спрашивайте разрешение перед съёмкой, не садитесь на надгробия."
+        ],
+        "en": [
+          "Clothing: light but modest. Women need a headscarf to enter a mosque.",
+          "Water: at least three litres per person per day. There are no shops along the way.",
+          "Car: part of the road is unpaved and harder to drive after rain. Check road conditions with your driver.",
+          "Phone signal: there is none in some places, so save the route on your phone in advance.",
+          "Etiquette: keep your voice down, ask before taking photos and do not sit on gravestones."
+        ]
+      },
+      "note": {
+        "kk": "Картадағы сызық нүктелерді түзу сызықпен қосады, нақты жол емес. Қашықтық шамамен берілген.",
+        "ru": "Линия на карте соединяет точки по прямой и не повторяет дорогу. Расстояния указаны приблизительно.",
+        "en": "The line on the map joins the points directly and does not follow the road. Distances are approximate."
+      }
+    }
+  ]
+}
